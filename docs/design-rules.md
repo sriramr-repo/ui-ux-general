@@ -77,3 +77,13 @@ Three style directions ship as themes:
 - Light, dark, field-guide, notebook, and hover themes from one token set.
 - Keyboard complete, focus visible, reduced motion honored, forced colors basics.
 - Zero em dashes in code, copy, and docs. Zero runtime dependencies.
+
+## Team workspace, from the Dashboard V22 reel
+
+Source: Arastoo, @code.xr, reel Dec 31, 2026, https://www.instagram.com/reel/Dhn-jxzzE0B/ Source website https://codexrui.com/ paid premium source code, patterns only.
+
+- Splash sequence: black title card with one signal accent, deep green loading with animated mark, then the light working dashboard.
+- Collaboration hero first, member stack with overflow count, one primary action.
+- Trend stats lift 4px on hover, delta carries direction and basis, tabular values.
+- Time tracker, notifications, media list, weekly focus, profile summary, saved collections as working pairs and grids.
+- Adapted to solid surfaces and the six spacing numbers. Card padding 20 against gap 12, one accent, signal orange reserved.

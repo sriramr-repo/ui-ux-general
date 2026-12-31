@@ -7,9 +7,13 @@ import {
   Input, Keycap, MetricCard, Modal, PageHeader, Pagination, PassList, Progress, RadioGroup,
   Redline, RunList, Select, Sidebar, Skeleton, Slider, Spinner, Stat, StatusPill,
   StyleDirectionCard, Switch, Table, Tabs, Textarea, ToastStack, Tooltip, TopBar,
+  ActivityFeed, CollectionGrid, FocusWeekCard, MediaList, NotificationList,
+  ProfileSummaryCard, SavedCollectionCard, TeamHeroCard, TimeTrackerCard,
+  TrendStatCard, WorkspaceSplash,
 } from "../src/index";
 import "../src/ui.css";
 import "../src/checkpoint.css";
+import "../src/workspace.css";
 import "./demo.css";
 
 type Theme = "light" | "dark" | "field-guide" | "notebook" | "hover";
@@ -20,7 +24,7 @@ const THEMES: Array<{ id: Theme; label: string }> = [
   { id: "notebook", label: "Notebook" },
   { id: "hover", label: "Hover" },
 ];
-const SECTIONS = ["Dashboard", "Checkpoints", "Rules", "Primitives", "Forms", "Overlays", "Data"] as const;
+const SECTIONS = ["Dashboard", "Workspace", "Checkpoints", "Rules", "Primitives", "Forms", "Overlays", "Data"] as const;
 type Section = (typeof SECTIONS)[number];
 
 const APPROVALS = [
@@ -46,6 +50,13 @@ function App() {
   const [checked, setChecked] = useState(true);
   const [chip, setChip] = useState("All");
   const [pass, setPass] = useState(2);
+  const [splash, setSplash] = useState<"title" | "loading" | "ready">("loading");
+  const [notes, setNotes] = useState<Array<{ id: string; title: string; detail?: string; time: string; unread?: boolean }>>([
+    { id: "n1", title: "Pri Krish mentioned you", detail: "Launch plan, section 3 needs your numbers.", time: "4m", unread: true },
+    { id: "n2", title: "Weekly report is ready", detail: "Pipeline summary for November 2026.", time: "1h", unread: true },
+    { id: "n3", title: "Adam Chan joined the workspace", time: "Yesterday" },
+  ]);
+  const [saved, setSaved] = useState<Record<string, boolean>>({ c1: true, c2: true, c3: false });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme === "light" ? "" : theme;
@@ -58,7 +69,7 @@ function App() {
   return (
     <div className="ux-root demo">
       <header className="demo-header">
-        <div className="demo-brand"><span className="demo-mark">u</span> ui-ux-general <Badge tone="accent">0.1.0</Badge></div>
+        <div className="demo-brand"><span className="demo-mark">u</span> ui-ux-general <Badge tone="accent">0.2.0</Badge></div>
         <nav className="demo-nav" aria-label="Sections">
           {SECTIONS.map((s) => (
             <button key={s} className={section === s ? "demo-nav-item is-active" : "demo-nav-item"} onClick={() => setSection(s)}>{s}</button>
@@ -117,6 +128,81 @@ function App() {
                 onApprove={(id) => { setApprovals(approvals.filter((a) => a.id !== id)); toast("Approved", "The agent will run it now and log the result."); }}
                 onReview={() => setSection("Checkpoints")} />
             </div>
+          </div>
+        )}
+
+
+        {section === "Workspace" && (
+          <div className="demo-stack">
+            <PageHeader title="Team workspace" summary="Collaboration hero, trend stats, time tracking, notifications, media, weekly focus, profile, and saved collections on solid surfaces." />
+            <div className="demo-grid">
+              <WorkspaceSplash brand="Studio" title="Team Workspace" subtitle="November 2026" state={splash} />
+              <Card title="Splash states">
+                <p className="demo-muted">Title card, deep green loading with animated mark, ready. One signal color, everything else quiet.</p>
+                <div className="demo-row">
+                  {(["title", "loading", "ready"] as const).map((st) => (
+                    <Chip key={st} selected={splash === st} onClick={() => setSplash(st)}>{st}</Chip>
+                  ))}
+                </div>
+              </Card>
+            </div>
+            <TeamHeroCard
+              title="Work is better together"
+              message="Share updates, track time, and keep the week in one calm view. Members see the same numbers at the same moment."
+              members={["Pri Krish", "Adam Chan", "William Ruiz", "Rohit Banda"]}
+              memberCount={12}
+              actionLabel="Invite member"
+              onAction={() => toast("Invite drafted", "It sends after your approval checkpoint.")}
+            />
+            <div className="demo-grid demo-grid--stats">
+              <TrendStatCard label="Orders" value="1,284" change="+12.4% this week" />
+              <TrendStatCard label="Members" value="248" change="+8 joined" />
+              <TrendStatCard label="Revenue" value="$48,210" change="+8.2% vs October" />
+              <TrendStatCard label="Refunds" value="17" change="-2.1% this week" direction="down" />
+            </div>
+            <div className="demo-grid">
+              <TimeTrackerCard initialSeconds={37440} goalHours={12} />
+              <NotificationList items={notes} onMarkAllRead={() => setNotes(notes.map((n) => ({ ...n, unread: false })))} />
+            </div>
+            <div className="demo-grid">
+              <MediaList items={[
+                { id: "v1", title: "Launch walkthrough", meta: "Pri Krish · Nov 24", duration: "04:12", tone: "#0d2b1e" },
+                { id: "v2", title: "Customer call highlights", meta: "Adam Chan · Nov 21", duration: "08:47", tone: "#3f4c3f" },
+                { id: "v3", title: "Design review recording", meta: "William Ruiz · Nov 18", duration: "12:03", tone: "#556455" },
+              ]} onSelect={() => toast("Opening video", "Playback stays inside the workspace.")} />
+              <FocusWeekCard items={[
+                { id: "f1", label: "Ship onboarding flow", done: true },
+                { id: "f2", label: "Review pricing page copy", done: true },
+                { id: "f3", label: "Interview two design partners" },
+                { id: "f4", label: "Publish weekly update" },
+              ]} />
+            </div>
+            <div className="demo-grid">
+              <ProfileSummaryCard
+                name="Hannah Brooks"
+                role="Product designer · Team Workspace"
+                about="Leads dashboard design and the weekly focus ritual. Keeps numbers honest and meetings short."
+                metrics={[
+                  { label: "Projects", value: "18" },
+                  { label: "Tasks done", value: "342" },
+                  { label: "Hours", value: "1,204" },
+                  { label: "Streak", value: "26d" },
+                ]}
+                actionLabel="Message"
+                onAction={() => toast("Message drafted", "Review it before sending.")}
+              />
+              <ActivityFeed items={[
+                { id: "a1", actor: "Pri Krish", action: "approved the launch checklist", time: "12m" },
+                { id: "a2", actor: "Adam Chan", action: "uploaded 3 customer recordings", time: "1h" },
+                { id: "a3", actor: "William Ruiz", action: "closed the pricing review", time: "3h" },
+                { id: "a4", actor: "Rohit Banda", action: "saved a collection for later", time: "Yesterday" },
+              ]} />
+            </div>
+            <CollectionGrid>
+              <SavedCollectionCard title="Launch references" count={24} detail="Updated today" tone="#0d2b1e" saved={saved.c1} onToggleSave={() => setSaved({ ...saved, c1: !saved.c1 })} />
+              <SavedCollectionCard title="Customer stories" count={16} detail="Updated Nov 22" tone="#3f4c3f" saved={saved.c2} onToggleSave={() => setSaved({ ...saved, c2: !saved.c2 })} />
+              <SavedCollectionCard title="Design inspiration" count={41} detail="Updated Nov 15" tone="#6f7f6f" saved={saved.c3} onToggleSave={() => setSaved({ ...saved, c3: !saved.c3 })} />
+            </CollectionGrid>
           </div>
         )}
 

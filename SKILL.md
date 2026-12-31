@@ -13,6 +13,8 @@ A reusable arsenal distilled from building a 133 component pack release by relea
 - Omar Farook, @buildwithomar. Reel, Nov 27, 2026: https://www.instagram.com/reel/DgQ7Xy7gIH8/ Contributed the audit then direction then nine passes workflow in practice and three style directions, Field Guide, Notebook, and Hover. Creator site and product: https://granular.build/deal/ (verified, Granular by Omar Farook, paid Pro plans named on the page) and profile https://www.instagram.com/buildwithomar/
 - Unslop skill by Damir Sokolovsky, @heydamir, CC BY 4.0, credit kept with link back: https://github.com/heydamir/unslop Contributed the slop signs audit, five line direction, and nine pass order with pass rules. Free skill, optional paid designer review named in its README.
 
+- Arastoo, @code.xr. Reel, Dec 31, 2026: https://www.instagram.com/reel/Dhn-jxzzE0B/ Contributed team workspace dashboard patterns: title splash into deep green loading, collaboration hero with member stack, trend stat cards with hover lift, time tracker, notifications, media list, weekly focus, profile summary, saved collections grid. Source website: https://codexrui.com/ (verified, paid premium source code, named as paid) and profile https://www.instagram.com/code.xr/
+
 Patterns only from every source. Zero copied code, assets, or branding.
 
 ## Spacing system
@@ -25,6 +27,19 @@ Patterns only from every source. Zero copied code, assets, or branding.
 - Equal sizes for equal things. Sibling cards share one padding, list rows share one height and one gap.
 - Demo and page rhythm: shell inset 32 desktop, 20 mobile, section gap 32, grid gap 12, hero 64 top and 32 bottom.
 - Smaller space inside groups than between groups, always. Grouping comes from the ratio, never from borders or color alone.
+
+## Team workspace patterns
+
+- Splash earns its second: title card, deep field loading with one animated mark and one signal bar, then the working surface. Never a spinner on a blank page.
+- Collaboration hero carries one message, one member stack with overflow count, one primary action. People are the decoration.
+- Trend stat card: label and quiet icon on one row, large tabular value, delta with direction and comparison basis. Hover lift 4px, shadow neutral, 200ms ease-out.
+- Time tracker shows a tabular clock, goal progress, running state pill, start pause reset. State is visible before it is pretty.
+- Notifications: unread dot in signal color, title medium, detail muted, time right aligned and quiet. Mark all read sits in the card head.
+- Media list rows: fixed thumbnail, play mark, title one line, meta muted, duration tabular right. Whole row is the button.
+- Weekly focus: checklist with progress and done count in the head. Checking updates progress in place.
+- Profile summary: avatar, name, role, one action, about in muted text, metric tiles with tabular values.
+- Saved collections: cover mosaic, title, item count, save toggle with pressed state. Grid snaps auto-fit, zero orphans.
+- Dashboard rhythm: hero first, stats row, working pairs, collections last. Same numbers everywhere, card padding 20 against gap 12.
 
 ## Color discipline
 

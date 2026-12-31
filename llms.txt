@@ -1,13 +1,13 @@
 # ui-ux-general
 
-General UI and UX component pack for React. 51 components, version 0.1.0, MIT, zero runtime dependencies, React 18 or newer. Working name, rename is search and replace.
+General UI and UX component pack for React. 62 components, version 0.2.0, MIT, zero runtime dependencies, React 18 or newer. Working name, rename is search and replace.
 
 Install: npm install ui-ux-general
-Import components from "ui-ux-general", styles from "ui-ux-general/ui.css" and "ui-ux-general/checkpoint.css".
+Import components from "ui-ux-general", styles from "ui-ux-general/ui.css", "ui-ux-general/checkpoint.css", and "ui-ux-general/workspace.css".
 Themes via data-theme on root: dark, field-guide, notebook, hover. Light default.
 
 Principles skill: SKILL.md at repo root. Design rules: docs/design-rules.md.
-Sources: @jishad_designer reel https://www.instagram.com/reel/DhgHJy8ISgy/ portfolio https://contra.com/jishad_hussain_miruiv6g/work ; @buildwithomar reel https://www.instagram.com/reel/DgQ7Xy7gIH8/ site https://granular.build/deal/ ; Unslop by Damir Sokolovsky CC BY 4.0 https://github.com/heydamir/unslop
+Sources: @jishad_designer reel https://www.instagram.com/reel/DhgHJy8ISgy/ portfolio https://contra.com/jishad_hussain_miruiv6g/work ; @buildwithomar reel https://www.instagram.com/reel/DgQ7Xy7gIH8/ site https://granular.build/deal/ ; Unslop by Damir Sokolovsky CC BY 4.0 https://github.com/heydamir/unslop ; @code.xr reel https://www.instagram.com/reel/Dhn-jxzzE0B/ site https://codexrui.com/ paid premium source
 
 Rules: spacing 4 8 12 16 20 32 section 64, card padding 20 gap 12, sidebar 248 top bar 52 header 98 button 32 radius 8 icon 16, status pill 22 dot 6, one neutral ramp three text roles one accent rarely, sentence case weights 400 500 tabular numbers, hard pause plus preview before external or irreversible agent actions, autonomous unless confidence drops, keyboard complete, reduced motion honored.
 
@@ -29,3 +29,10 @@ ConfidenceMeter value threshold label, AgentBar active runningCount paused onPau
 ActivityBars data labels stats title, DirectionCard product character world moments signature.
 AuditList items sign where severity fixed, PassList activeIndex doneThrough onSelect, StyleDirectionCard name description swatches selected onSelect.
 Redline label dimension children, StatusPill tone dot live, EmptyState title message action.
+
+Team workspace props:
+WorkspaceSplash brand title subtitle state title loading ready. TeamHeroCard title message members memberCount actionLabel onAction.
+TrendStatCard label value change direction up down icon. TimeTrackerCard label initialSeconds goalHours, start pause reset built in.
+NotificationList items id title detail time unread, onMarkAllRead. MediaList items id title meta duration tone, onSelect.
+FocusWeekCard items id label done, checklist built in. ProfileSummaryCard name role about metrics label value actionLabel.
+ActivityFeed items id actor action time. SavedCollectionCard title count detail tone saved onToggleSave, CollectionGrid title children.
