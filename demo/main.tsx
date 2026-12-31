@@ -33,9 +33,19 @@ const APPROVALS = [
   { id: "a3", action: "Update 18 deal records from call notes", app: "CRM", workflow: "CRM sync", impact: "Internal", impactTone: "neutral" as const, due: "tomorrow" },
 ];
 
+const STAT_ICONS = {
+  bag: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 7h15l-1.5 9h-12z" /><path d="M6 7 5 3H2" /><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>),
+  users: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="8" r="3.5" /><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5" /><path d="M16 5.5a3.5 3.5 0 0 1 0 5.6M18.5 15.4c1.7.7 2.5 2.2 2.5 4.6" /></svg>),
+  dollar: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.8 0 5.4 10 3.2 10 7.4 0 2.2-2.2 3.8-5 3.8-2.6 0-4.5-1-5.3-2.4" /></svg>),
+  refund: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>),
+};
+
 function App() {
   const [theme, setTheme] = useState<Theme>("light");
-  const [section, setSection] = useState<Section>("Dashboard");
+  const [section, setSection] = useState<Section>(() => {
+    const fromHash = window.location.hash.replace("#", "").toLowerCase();
+    return SECTIONS.find((s) => s.toLowerCase() === fromHash) ?? "Dashboard";
+  });
   const [paused, setPaused] = useState(false);
   const [approvals, setApprovals] = useState(APPROVALS);
   const [checkpoint, setCheckpoint] = useState<"pending" | "approved" | "rejected">("pending");
@@ -69,10 +79,10 @@ function App() {
   return (
     <div className="ux-root demo">
       <header className="demo-header">
-        <div className="demo-brand"><span className="demo-mark">u</span> ui-ux-general <Badge tone="accent">0.2.0</Badge></div>
+        <div className="demo-brand"><span className="demo-mark">u</span> ui-ux-general <Badge tone="accent">0.2.1</Badge></div>
         <nav className="demo-nav" aria-label="Sections">
           {SECTIONS.map((s) => (
-            <button key={s} className={section === s ? "demo-nav-item is-active" : "demo-nav-item"} onClick={() => setSection(s)}>{s}</button>
+            <button key={s} className={section === s ? "demo-nav-item is-active" : "demo-nav-item"} onClick={() => { setSection(s); window.history.replaceState(null, "", `#${s.toLowerCase()}`); }}>{s}</button>
           ))}
         </nav>
         <div className="demo-themes" role="group" aria-label="Theme">
@@ -155,10 +165,10 @@ function App() {
               onAction={() => toast("Invite drafted", "It sends after your approval checkpoint.")}
             />
             <div className="demo-grid demo-grid--stats">
-              <TrendStatCard label="Orders" value="1,284" change="+12.4% this week" />
-              <TrendStatCard label="Members" value="248" change="+8 joined" />
-              <TrendStatCard label="Revenue" value="$48,210" change="+8.2% vs October" />
-              <TrendStatCard label="Refunds" value="17" change="-2.1% this week" direction="down" />
+              <TrendStatCard label="Orders" value="1,284" change="12.4% this week" icon={STAT_ICONS.bag} gradient="linear-gradient(135deg, #f97316, #ea580c)" />
+              <TrendStatCard label="Members" value="248" change="8 joined" icon={STAT_ICONS.users} gradient="linear-gradient(135deg, #10b981, #047857)" />
+              <TrendStatCard label="Revenue" value="$48,210" change="8.2% vs October" icon={STAT_ICONS.dollar} gradient="linear-gradient(135deg, #3b82f6, #1d4ed8)" />
+              <TrendStatCard label="Refunds" value="17" change="2.1% this week" direction="down" icon={STAT_ICONS.refund} gradient="linear-gradient(135deg, #8b5cf6, #6d28d9)" />
             </div>
             <div className="demo-grid">
               <TimeTrackerCard initialSeconds={37440} goalHours={12} />

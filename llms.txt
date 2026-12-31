@@ -1,6 +1,6 @@
 # ui-ux-general
 
-General UI and UX component pack for React. 62 components, version 0.2.0, MIT, zero runtime dependencies, React 18 or newer. Working name, rename is search and replace.
+General UI and UX component pack for React. 62 components, version 0.2.1, MIT, zero runtime dependencies, React 18 or newer. Working name, rename is search and replace.
 
 Install: npm install ui-ux-general
 Import components from "ui-ux-general", styles from "ui-ux-general/ui.css", "ui-ux-general/checkpoint.css", and "ui-ux-general/workspace.css".
@@ -32,7 +32,7 @@ Redline label dimension children, StatusPill tone dot live, EmptyState title mes
 
 Team workspace props:
 WorkspaceSplash brand title subtitle state title loading ready. TeamHeroCard title message members memberCount actionLabel onAction.
-TrendStatCard label value change direction up down icon. TimeTrackerCard label initialSeconds goalHours, start pause reset built in.
+TrendStatCard label value change direction up down icon gradient. Hover lift 5px spring curve, padding 24, radius 16, dark glass surface, delta emerald 400 with 16px arrow, values read from the code panel visible in the source reel. TimeTrackerCard label initialSeconds goalHours, start pause reset built in.
 NotificationList items id title detail time unread, onMarkAllRead. MediaList items id title meta duration tone, onSelect.
 FocusWeekCard items id label done, checklist built in. ProfileSummaryCard name role about metrics label value actionLabel.
 ActivityFeed items id actor action time. SavedCollectionCard title count detail tone saved onToggleSave, CollectionGrid title children.

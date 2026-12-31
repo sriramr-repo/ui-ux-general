@@ -36,17 +36,42 @@
   background: var(--ux-neutral-800); color: #fff; font-size: var(--ux-text-xs); font-weight: var(--ux-weight-medium);
 }
 
+/* Trend stat effect, values read from the code panel visible in the
+   source reel: hover lift 5px, padding 24px, radius 16px, label 14px
+   white at 60 percent, value 24px bold white, delta 14px emerald 400
+   with a 16px arrow and 4px gap. No transition was visible, so the
+   lift uses a spring style overshoot curve in place of a library
+   spring, zero runtime dependencies kept. */
 .ux-trend-stat {
-  padding: var(--ux-space-5); border: 1px solid var(--ux-border); border-radius: var(--ux-radius-lg);
-  background: var(--ux-surface); transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  padding: 24px; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 16px;
+  background: linear-gradient(160deg, rgb(24 38 30 / 0.94), rgb(9 17 13 / 0.97));
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(12px) saturate(1.2);
+  transition: transform 300ms cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1.25, 0.36, 1);
+  will-change: transform;
 }
-.ux-trend-stat:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgb(17 23 17 / 0.10); }
+.ux-trend-stat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgb(9 17 13 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
 .ux-trend-stat-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ux-space-3); }
-.ux-trend-stat-head p { margin: 0; color: var(--ux-text-secondary); font-size: var(--ux-text-sm); }
-.ux-trend-stat-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--ux-radius-md); background: var(--ux-surface-muted); color: var(--ux-text-secondary); }
-.ux-trend-stat-value { margin: var(--ux-space-2) 0 0; font-size: var(--ux-text-2xl); font-weight: var(--ux-weight-medium); font-variant-numeric: tabular-nums; }
-.ux-trend-stat-change { margin: var(--ux-space-1) 0 0; color: var(--ux-success); font-size: var(--ux-text-sm); font-variant-numeric: tabular-nums; }
-.ux-trend-stat-change.is-down { color: var(--ux-danger); }
+.ux-trend-stat-copy { min-width: 0; }
+.ux-trend-stat-label { margin: 0; color: rgb(255 255 255 / 0.6); font-size: 14px; line-height: 20px; }
+.ux-trend-stat-icon {
+  display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px;
+  border-radius: 12px; background: var(--ux-trend-gradient, linear-gradient(135deg, #0d2b1e, #146c43));
+  color: #fff;
+}
+.ux-trend-stat-icon svg { width: 20px; height: 20px; }
+.ux-trend-stat-value { white-space: nowrap; margin: 8px 0 0; color: #fff; font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ux-trend-stat-change {
+  display: flex; align-items: center; gap: 4px; margin: 4px 0 0;
+  color: #34d399; font-size: 14px; white-space: nowrap; line-height: 20px; font-variant-numeric: tabular-nums;
+}
+.ux-trend-stat-change svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.ux-trend-stat-change.is-down { color: #f87171; }
+.ux-trend-stat-change.is-down svg { transform: rotate(90deg); }
 
 .ux-time-clock { margin: 0 0 var(--ux-space-3); font-size: 32px; font-weight: var(--ux-weight-medium); font-variant-numeric: tabular-nums; }
 .ux-inline-actions { display: flex; flex-wrap: wrap; gap: var(--ux-space-2); margin-top: var(--ux-space-4); }
@@ -114,9 +139,9 @@
 .ux-collection-card {
   display: grid; gap: var(--ux-space-3); padding: var(--ux-space-4);
   border: 1px solid var(--ux-border); border-radius: var(--ux-radius-lg); background: var(--ux-surface);
-  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  transition: transform 300ms cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1.25, 0.36, 1);
 }
-.ux-collection-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgb(17 23 17 / 0.10); }
+.ux-collection-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgb(17 23 17 / 0.10); }
 .ux-collection-cover {
   display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--ux-space-1);
   height: 96px; border-radius: var(--ux-radius-md); background: var(--ux-neutral-800); padding: var(--ux-space-1);

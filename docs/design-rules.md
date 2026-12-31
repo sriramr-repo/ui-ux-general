@@ -84,6 +84,6 @@ Source: Arastoo, @code.xr, reel Dec 31, 2026, https://www.instagram.com/reel/Dhn
 
 - Splash sequence: black title card with one signal accent, deep green loading with animated mark, then the light working dashboard.
 - Collaboration hero first, member stack with overflow count, one primary action.
-- Trend stats lift 4px on hover, delta carries direction and basis, tabular values.
+- Trend stats lift exactly 5px on hover, padding 24, radius 16, label 14px white at 60 percent, value 24px bold white, delta 14px emerald 400 with 16px arrow and 4px gap, gradient icon tile. Values read from the code panel visible in the reel, spring style overshoot curve 300ms stands in for the library spring, no transition was visible in the panel.
 - Time tracker, notifications, media list, weekly focus, profile summary, saved collections as working pairs and grids.
-- Adapted to solid surfaces and the six spacing numbers. Card padding 20 against gap 12, one accent, signal orange reserved.
+- Workspace cards keep solid surfaces and the six spacing numbers, card padding 20 against gap 12, one accent, signal orange reserved. The trend stat card is the one effect exception, dark glass with the exact visible values above, effect fidelity wins there.

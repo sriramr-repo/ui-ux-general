@@ -32,7 +32,7 @@ Patterns only from every source. Zero copied code, assets, or branding.
 
 - Splash earns its second: title card, deep field loading with one animated mark and one signal bar, then the working surface. Never a spinner on a blank page.
 - Collaboration hero carries one message, one member stack with overflow count, one primary action. People are the decoration.
-- Trend stat card: label and quiet icon on one row, large tabular value, delta with direction and comparison basis. Hover lift 4px, shadow neutral, 200ms ease-out.
+- Trend stat card: dark glass surface, padding 24, radius 16, label 14px white at 60 percent, value 24px bold white tabular, delta 14px emerald 400 with 16px arrow and 4px gap, gradient icon tile right. Hover lift exactly 5px on a spring style overshoot curve, 300ms, shadow deepens. Values read from the code panel visible in the source reel, no transition was visible there, the curve stands in for a library spring with zero runtime dependencies.
 - Time tracker shows a tabular clock, goal progress, running state pill, start pause reset. State is visible before it is pretty.
 - Notifications: unread dot in signal color, title medium, detail muted, time right aligned and quiet. Mark all read sits in the card head.
 - Media list rows: fixed thumbnail, play mark, title one line, meta muted, duration tabular right. Whole row is the button.

@@ -4,7 +4,7 @@ A general UI and UX component pack for React. Solid surfaces, safe AI checkpoint
 
 Working name. Renaming later is a search and replace across package name, folder, and repo.
 
-**62 components**, version 0.2.0, MIT license, React 18 or newer.
+**62 components**, version 0.2.1, MIT license, React 18 or newer.
 
 ## Principles skill
 

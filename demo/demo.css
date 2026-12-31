@@ -14,7 +14,7 @@ body { margin: 0; }
 .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; align-items: start; }
 .demo-grid--wide { grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); }
 .demo-grid--apps { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
-.demo-grid--stats { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+.demo-grid--stats { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
 .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .demo-muted { color: var(--ux-text-secondary, #555); line-height: 1.6; margin: 0 0 12px; }
 .demo-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 12px; align-items: start; }

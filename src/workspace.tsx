@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Avatar, Badge, Button, Card, Checkbox, Progress } from "./components";
 
 /*
@@ -71,20 +71,29 @@ export type TrendStatCardProps = {
   change: string;
   direction?: "up" | "down";
   icon?: ReactNode;
+  gradient?: string;
   className?: string;
 };
 
-export function TrendStatCard({ label, value, change, direction = "up", icon, className }: TrendStatCardProps) {
+export function TrendStatCard({ label, value, change, direction = "up", icon, gradient, className }: TrendStatCardProps) {
   return (
-    <article className={cx("ux-trend-stat", className)}>
+    <article
+      className={cx("ux-trend-stat", className)}
+      style={gradient ? ({ "--ux-trend-gradient": gradient } as CSSProperties) : undefined}
+    >
       <div className="ux-trend-stat-head">
-        <p>{label}</p>
+        <div className="ux-trend-stat-copy">
+          <p className="ux-trend-stat-label">{label}</p>
+          <p className="ux-trend-stat-value">{value}</p>
+          <p className={cx("ux-trend-stat-change", direction === "down" && "is-down")}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" /><path d="M8 7h9v9" />
+            </svg>
+            {change}
+          </p>
+        </div>
         {icon ? <span className="ux-trend-stat-icon" aria-hidden="true">{icon}</span> : null}
       </div>
-      <p className="ux-trend-stat-value">{value}</p>
-      <p className={cx("ux-trend-stat-change", direction === "down" && "is-down")}>
-        <span aria-hidden="true">{direction === "up" ? "↗" : "↘"}</span> {change}
-      </p>
     </article>
   );
 }
